@@ -1,7 +1,7 @@
 {
   "name": "compliments",
   "on": {
-    "schedule": [{ "cron": "0 7 * * *" }],
+    "schedule": [{ "cron": "23 5 * * *" }],
     "workflow_dispatch": {
       "inputs": {
         "text": { "description": "Свій текст (необов'язково)", "required": false }
@@ -15,7 +15,7 @@
         { "uses": "actions/checkout@v4" },
         {
           "name": "Send compliment",
-          "run": "python3 compliment_bot.py",
+          "run": "H=$(TZ=Europe/Kyiv date +%-H); if [ \"$GITHUB_EVENT_NAME\" = \"workflow_dispatch\" ] || { [ $H -ge 6 ] && [ $H -lt 14 ]; }; then python3 compliment_bot.py; else echo \"Late run at $H:00 Kyiv, skipping\"; fi",
           "env": {
             "TELEGRAM_TOKEN": "${{ secrets.TELEGRAM_TOKEN }}",
             "TELEGRAM_CHAT_ID": "${{ secrets.TELEGRAM_CHAT_ID }}",
